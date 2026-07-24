@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Nothing</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9eb5,#ffc7d6,#ffe4ec);
+overflow-x:hidden;
+}
+
+#lockScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff8fab,#ffb3c6);
+z-index:9999;
+}
+
+.lock-box{
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+width:320px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.cat{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid white;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:20px;
+border:none;
+border-radius:10px;
+font-size:18px;
+text-align:center;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+#error{
+color:red;
+margin-top:10px;
+}
+
+#main{
+display:none;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero img{
+width:250px;
+height:250px;
+object-fit:cover;
+border-radius:50%;
+border:8px solid white;
+box-shadow:0 0 40px rgba(255,255,255,.7);
+}
+
+.hero h1{
+margin-top:20px;
+font-size:50px;
+color:white;
+text-shadow:2px 2px 10px rgba(0,0,0,.3);
+}
+
+.hero p{
+font-size:20px;
+color:white;
+max-width:700px;
+margin-top:10px;
+}
+
+.section{
+padding:80px 20px;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:25px;
+max-width:700px;
+margin:auto;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.surprise{
+background:#fff;
+padding:30px;
+border-radius:20px;
+max-width:600px;
+margin:auto;
+}
+
+#giftMessage{
+display:none;
+margin-top:20px;
+font-size:22px;
+color:#ff4d6d;
+}
+
+.heart{
+position:fixed;
+font-size:24px;
+animation:float 8s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+.pass-screen{
+width:100%;
+height:100%;
+display:flex;
+background:#f7b3c7;
+}
+
+.left{
+width:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#fff6f8;
+}
+
+.frame{
+width:250px;
+height:320px;
+border-radius:50%;
+overflow:hidden;
+border:8px solid #ff7bac;
+box-shadow:0 0 30px rgba(255,105,180,.5);
+animation:floatFrame 3s ease-in-out infinite;
+}
+
+.frame img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.right{
+width:50%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.dots{
+margin:20px 0;
+}
+
+.dot{
+width:18px;
+height:18px;
+border:2px solid white;
+display:inline-block;
+margin:5px;
+border-radius:4px;
+transition:.3s;
+}
+
+.fill{
+background:white;
+}
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,70px);
+gap:15px;
+}
+
+.keypad button{
+width:65px;
+height:65px;
+border-radius:50%;
+border:none;
+font-size:22px;
+cursor:pointer;
+background:white;
+color:#ff4d6d;
+font-weight:bold;
+transition:.3s;
+}
+
+.keypad button:hover{
+transform:scale(1.1);
+}
+
+@keyframes floatFrame{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+#wrongScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.wrong-box{
+text-align:center;
+}
+
+.wrong-box h1{
+font-size:50px;
+color:#b22222;
+margin-bottom:20px;
+}
+
+.wrong-img{
+width:250px;
+max-width:80%;
+}
+
+.wrong-box button{
+background:#ff5a36;
+color:white;
+padding:14px 30px;
+border:none;
+border-radius:40px;
+font-size:20px;
+cursor:pointer;
+margin-top:20px;
+}
+.wish-card{
+max-width:900px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+position:relative;
+overflow:hidden;
+}
+
+.wish-card h1{
+text-align:center;
+color:#ff4d6d;
+margin-bottom:25px;
+font-size:45px;
+}
+
+.wish-card p{
+font-size:22px;
+line-height:1.9;
+text-align:center;
+color:#444;
+}
+
+.wish-card::before{
+content:"💖";
+position:absolute;
+top:20px;
+left:20px;
+font-size:40px;
+}
+
+.wish-card::after{
+content:"💖";
+position:absolute;
+bottom:20px;
+right:20px;
+font-size:40px;
+}
+.surprise{
+background:#fff;
+padding:30px;
+border-radius:20px;
+max-width:600px;
+width:90%;
+margin:0 auto;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.section{
+padding:80px 20px;
+text-align:center;
+}
+#giftMessage{
+display:none;
+margin-top:20px;
+padding:25px;
+background:#fff0f5;
+border-radius:20px;
+font-size:20px;
+color:#ff4d6d;
+line-height:1.8;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+text-align:center;
+}
+</style>
+</head>
+<body>
+    <div id="wrongScreen" style="display:none;">
+
+<div class="wrong-box">
+
+<h1>WRONG PASSCODE!</h1>
+
+<img src="wrong.png.gif" class="wrong-img.gif">
+
+<button onclick="retryPasscode()">
+TRY AGAIN
+</button>
+
+</div>
+
+</div>
+
+<div id="lockScreen">
+
+<div class="pass-screen">
+
+<div class="left">
+
+<div class="frame">
+<img src="cat.jpg">
+</div>
+
+</div>
+
+<div class="right">
+
+<h2>Enter a passcode</h2>
+
+<div class="dots">
+<span class="dot" id="d1"></span>
+<span class="dot" id="d2"></span>
+<span class="dot" id="d3"></span>
+<span class="dot" id="d4"></span>
+<span class="dot" id="d5"></span>
+<span class="dot" id="d6"></span>
+</div>
+
+<div class="keypad">
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+
+<button>*</button>
+<button onclick="add('0')">0</button>
+<button>#</button>
+
+</div>
+
+<div id="error"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="main">
+
+<section class="hero">
+
+<img src="birthday-person.jpg">
+
+<h1>🎂 Happy Birthday Kannu 🎂</h1>
+
+<p>
+May your life be filled with happiness,
+love, success and beautiful memories.
+Keep smiling always ❤️
+</p>
+
+</section>
+
+<section class="section">
+
+<div class="card">
+
+<h2>💌 Special Birthday Wishes</h2>
+
+<br>
+
+<p>
+Happy Birthday Kannu ❤️
+
+May every dream of yours come true,
+every day bring new happiness,
+and every moment be full of joy.
+
+You deserve all the love,
+success and smiles in the world.
+
+✨ Stay happy forever ✨
+</p>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>🖼️ Gallery</h2>
+
+<div class="gallery">
+
+<img src="birthday-person.jpg">
+<img src="birthday-person.jpg">
+<img src="birthday-person.jpg">
+
+</div>
+
+</section>
+<section class="section">
+
+<div class="wish-card">
+
+<h1>💖 MY WISH FOR U 💖</h1>
+
+<p>
+Happiest Birthday Kannu 🎂💖
+
+<br><br>
+
+May your life always be filled with happiness,
+love, success and beautiful memories.
+
+<br><br>
+
+May every dream of yours come true.
+
+<br><br>
+
+May your smile always stay bright
+and your heart always stay happy.
+
+<br><br>
+
+Thank you for being such a wonderful person.
+
+<br><br>
+
+You deserve all the love,
+care and happiness in the world. ❤️
+
+<br><br>
+
+🎉 Happy Birthday Kannu 🎉
+
+<br><br>
+
+Forever Best Wishes 💕✨
+</p>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="surprise">
+
+<h2>🎁 Birthday Surprise</h2>
+
+<button onclick="showGift()">
+Open Gift
+</button>
+
+<div id="giftMessage">
+
+<h3>💖 You Are Special 💖</h3>
+
+<p>
+Happy Birthday Kannu ❤️
+<br><br>
+You deserve all the happiness in the world.
+<br><br>
+🎉 Have an amazing birthday! 🎉
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+let code = "";
+
+function add(num){
+
+    if(code.length < 6){
+
+        code += num;
+
+        document
+        .getElementById("d" + code.length)
+        .classList.add("fill");
+
+    }
+
+    if(code.length === 6){
+
+        if(code === "282005"){
+
+            document.getElementById("lockScreen").style.display = "none";
+
+            document.getElementById("main").style.display = "block";
+
+        }
+        else{
+
+            document.getElementById("lockScreen").style.display = "none";
+
+            document.getElementById("wrongScreen").style.display = "flex";
+
+        }
+
+    }
+
+}
+
+function retryPasscode(){
+
+    code = "";
+
+    document.querySelectorAll(".dot")
+    .forEach(dot => dot.classList.remove("fill"));
+
+    document.getElementById("wrongScreen").style.display = "none";
+
+    document.getElementById("lockScreen").style.display = "flex";
+
+}
+
+function showGift(){
+
+    document.getElementById("giftMessage").style.display = "block";
+
+}
+
+setInterval(() => {
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 10000);
+
+}, 500);
+
+</script>
